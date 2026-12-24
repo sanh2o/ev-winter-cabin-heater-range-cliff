@@ -1,0 +1,6 @@
+case,drive_wh_km,heat_wh_km,total_wh_km,range_km
+summer,166.7,0.0,166.7,450
+hp_hwy,193.4,24.4,217.8,344
+ptc_hwy,193.4,48.9,242.3,310
+hp_city,193.4,88.0,281.4,267
+ptc_city,193.4,176.0,369.4,203

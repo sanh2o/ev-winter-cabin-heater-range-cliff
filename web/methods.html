@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · EV Winter Heater Range Cliff</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #357</div>
+  <h1>How EV Winter Heater Range Cliff is computed</h1>
+  <p class="thesis">Combines speed-normalized HVAC electrical load (P_heat / (COP·v)) with cold-air rolling/aero drag penalty.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">E_total = E_drive(T) + [0.11·(20 − T) / (COP · v)] · 1,000 Wh/km</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>NAF Norway Winter EV Range Tests:</strong> Real-world −15 to −20 °C range drops (20–40%) across PTC vs. heat-pump models.</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Heat-pump COP degrades toward 1.0–1.5 below −20 °C without auxiliary PTC assist.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "Resistive vs. Heat Pump", brandSub: "\u221220 \u00b0C Cabin Load Math", repo: "https://github.com/sanh2o/ev-winter-cabin-heater-range-cliff", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>

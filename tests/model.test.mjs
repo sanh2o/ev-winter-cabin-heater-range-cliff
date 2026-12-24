@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { winterWhPerKm } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('5 winter cases present', () => assert.equal(data.cases.length, 5));
+test('20C summer has zero heater draw', () => assert.equal(winterWhPerKm(20, 60, 1).heatWhKm, 0));
+test('20C summer range ~450 km', () => assert.ok(Math.abs(winterWhPerKm(20, 60, 1).rangeKm - 450) < 1));
+test('heat pump cuts heater Wh/km in half vs PTC', () => assert.ok(Math.abs(winterWhPerKm(-20, 40, 2.0).heatWhKm / winterWhPerKm(-20, 40, 1.0).heatWhKm - 0.5) < 1e-9));
+test('slow traffic hurts PTC range > 45% vs summer', () => assert.ok(winterWhPerKm(-20, 25, 1.0).rangeKm / 450 < 0.55));
+test('highway beats slow traffic on range at -20C', () => assert.ok(winterWhPerKm(-20, 90, 1.0).rangeKm > winterWhPerKm(-20, 25, 1.0).rangeKm));
+test('colder temp raises total Wh/km', () => assert.ok(winterWhPerKm(-30, 50, 2.0).totalWhKm > winterWhPerKm(0, 50, 2.0).totalWhKm));
+test('total = driveWh + heatWhKm', () => { const r = winterWhPerKm(-20, 40, 2.0); assert.ok(Math.abs(r.totalWhKm - (r.driveWh + r.heatWhKm)) < 1e-9); });
+test('heat pump beats PTC at -20C city', () => assert.ok(winterWhPerKm(-20, 25, 2.0).rangeKm > winterWhPerKm(-20, 25, 1.0).rangeKm));
+test('colder air raises aero/roll load slightly', () => assert.ok(winterWhPerKm(-20, 60, 2.0).driveWh > winterWhPerKm(20, 60, 2.0).driveWh));
+test('battery is 75 kWh', () => assert.equal(data.battery_kwh, 75));
+test('rangeKm always positive', () => data.cases.forEach(c => assert.ok(winterWhPerKm(c.temp_c, c.speed, c.cop).rangeKm > 0)));
